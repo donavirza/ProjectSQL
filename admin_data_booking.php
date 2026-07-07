@@ -1,4 +1,9 @@
 <?php
+session_start();
+if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== true) {
+    header('Location: login.php');
+    exit;
+}
 require_once 'config.php';
 
 $message = "";
@@ -28,6 +33,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'confirm' && isset($_GET['id'])
                 <li><a href="admin.php">Dashboard</a></li>
                 <li><a href="admin_paket.php">Kelola Paket</a></li>
                 <li><a href="admin_data_booking.php" class="active">Data Booking</a></li>
+                <li><a href="logout.php" style="color: #d9534f;">Logout</a></li>
                 <li><a href="index.php" style="margin-top: 2rem; color: #888;">&larr; Ke Website Utama</a></li>
             </ul>
         </aside>
@@ -86,3 +92,4 @@ if (isset($_GET['action']) && $_GET['action'] == 'confirm' && isset($_GET['id'])
     <script src="assets/js/main.js"></script>
 </body>
 </html>
+

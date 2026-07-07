@@ -1,7 +1,7 @@
 -- Database: `photography_booking`
 
-CREATE DATABASE IF NOT EXISTS `photography_booking`;
-USE `photography_booking`;
+-- CREATE DATABASE IF NOT EXISTS `photography_booking`;
+-- USE `photography_booking`;
 
 -- Table structure for table `admin`
 CREATE TABLE IF NOT EXISTS `admin` (
