@@ -1,0 +1,202 @@
+{
+  "judulProyek": "Website Booking Jasa Fotografi",
+  "namaMahasiswa": "Dona Virza",
+  "nim": "24781008",
+  "kelasSemester": "Manajemen Informatika 4A",
+  "dosenPengampu": "M.Reza Redo Islami., S.Kom., M.T.I.",
+  "institusi": "Politeknik Negeri Lampung",
+  "tglMulai": "2026-06-16",
+  "tglSelesai": "2026-06-23",
+  "latarBelakang": "Proses pemesanan jasa fotografi pada banyak studio masih dilakukan secara manual melalui telepon, pesan singkat, atau pencatatan di buku. Cara tersebut sering menimbulkan permasalahan seperti kesalahan jadwal, kesulitan dalam pengelolaan booking, serta lambatnya konfirmasi kepada pelanggan. Oleh karena itu, diperlukan sebuah sistem informasi pemesanan jasa fotografi berbasis web untuk mengelola paket dan proses booking secara terkomputerisasi.",
+  "rumusanMasalah": "1. Bagaimana merancang dan membangun sistem booking jasa fotografi berbasis web yang memudahkan pelanggan dalam melakukan pemesanan?\n2. Bagaimana mengelola data paket fotografi dan data booking pelanggan secara efektif dan terkomputerisasi?\n3. Bagaimana menyediakan informasi paket fotografi secara lengkap dan mempermudah konfirmasi status oleh pihak studio?",
+  "tujuanProyek": "1. Merancang dan membangun sistem booking jasa fotografi berbasis web.\n2. Memudahkan pelanggan melihat informasi paket dan melakukan pemesanan secara online.\n3. Membantu admin dalam mengelola data paket dan booking secara efektif dan terstruktur.\n4. Mengurangi kesalahan pencatatan yang sering terjadi pada sistem pemesanan manual.",
+  "lingkupDikerjakan": "1. Menampilkan daftar paket fotografi beserta harga dan deskripsi.\n2. Proses pemesanan (booking) paket fotografi oleh pelanggan.\n3. Pengelolaan data paket foto (Create, Read, Update, Delete) oleh admin.\n4. Pengelolaan status booking (Menunggu Konfirmasi, Dikonfirmasi, Dibatalkan) oleh admin.\n5. Penyimpanan data menggunakan MySQL.",
+  "lingkupTidak": "1. Pembayaran online (Payment Gateway).\n2. Integrasi notifikasi WhatsApp Gateway/Email otomatis.\n3. Pembuatan laporan dalam format PDF.",
+  "targetUser": "Admin Studio Fotografi dan Pelanggan Jasa Fotografi.",
+  "manfaat": "Bagi Pelanggan: Memudahkan proses pemesanan dan memperoleh informasi paket dengan cepat secara online.\nBagi Admin: Mempermudah pengelolaan jadwal, mengurangi kesalahan pencatatan data booking, dan meningkatkan kualitas pelayanan.",
+  "techStackDetail": "Arsitektur:\n1. Backend: PHP Native\n2. Database: MySQL\n3. Frontend: HTML, CSS, JavaScript (termasuk library eksternal jika ada)\n4. Web Server: Apache (XAMPP)\n5. Keamanan: Validasi input form, penggunaan relasi Primary Key dan Foreign Key (ON DELETE CASCADE), serta perlindungan dasar terhadap SQL Injection.",
+  "folderStructureDetail": "ProjectSQL/\n├── assets/\n│   ├── css/\n│   ├── images/\n│   └── js/\n├── about.php\n├── admin.php\n├── admin_data_booking.php\n├── admin_edit_paket.php\n├── admin_paket.php\n├── booking.php\n├── config.php\n├── data_booking.php\n├── database.sql\n├── edit_booking.php\n├── index.php\n└── paket.php",
+  "userFlow": "Pelanggan:\nHome -> Paket Foto -> Form Booking -> Isi Data Booking -> Data Booking (lihat status)\n\nAdmin:\nLogin Admin -> Dashboard -> Kelola Paket -> Kelola Data Booking -> Update Status Booking",
+  "routingTable": "index.php -> Halaman Utama\npaket.php -> Daftar Paket Foto\nbooking.php -> Form Pemesanan / Tambah Booking\ndata_booking.php -> Daftar Pemesanan Pelanggan\nedit_booking.php -> Ubah Jadwal Pemesanan\nadmin.php -> Dashboard Administrator\nadmin_paket.php -> Kelola Data Paket\nadmin_edit_paket.php -> Ubah Data Paket\nadmin_data_booking.php -> Kelola Status Pemesanan (Admin)",
+  "codeCreate": "$query = \"INSERT INTO booking (nama_pelanggan, no_hp, id_paket, tanggal_booking, lokasi) \\n          VALUES ('$nama', '$no_hp', '$id_paket', '$tanggal', '$lokasi')\";\nmysqli_query($conn, $query);",
+  "codeRead": "$query = \"SELECT b.*, p.nama_paket FROM booking b JOIN paket_foto p ON b.id_paket = p.id_paket ORDER BY b.id_booking DESC\";\n$result = mysqli_query($conn, $query);",
+  "codeUpdate": "$query = \"UPDATE paket_foto SET \\n          nama_paket='$nama', deskripsi='$deskripsi', harga='$harga' \\n          WHERE id_paket='$id_paket'\";\nmysqli_query($conn, $query);",
+  "codeDelete": "$del_query = \"DELETE FROM booking WHERE id_booking = '$id_del'\";\nmysqli_query($conn, $del_query);",
+  "metodeHosting": "Hosting Gratis (000webhost / InfinityFree)",
+  "urlHosting": "",
+  "langkahDeploy": "1. Export database photography_booking dari phpMyAdmin di localhost menjadi file .sql.\n2. Buat akun di platform hosting gratis (misalnya InfinityFree).\n3. Buat database baru di cPanel hosting dan import file .sql yang sudah didownload.\n4. Upload seluruh file project (ProjectSQL) ke folder htdocs atau public_html menggunakan File Manager atau FTP.\n5. Sesuaikan pengaturan koneksi pada config.php (hostname, username, password, dan nama database) agar sesuai dengan detail hosting.\n6. Lakukan pengujian situs web menggunakan URL deployment yang diberikan.",
+  "konfigChange": "Lokal: \n$host = \"localhost\"; \n$user = \"root\"; \n$pass = \"\"; \n$db   = \"photography_booking\";\n\nHosting: \n$host = \"sql123.infinityfree.com\"; \n$user = \"if0_12345678\"; \n$pass = \"password_hosting\"; \n$db   = \"if0_12345678_photography_booking\";",
+  "ringkasanPengujian": "Semua fitur utama seperti penambahan paket oleh admin, pengajuan pemesanan (booking) oleh pelanggan, dan fitur ubah jadwal serta hapus jadwal telah berfungsi dengan baik. Relasi database bekerja dengan benar saat data dihapus.",
+  "kendalaSolusiPengujian": "Kendala: Terjadi bentrokan jadwal jika dua pelanggan memilih tanggal yang sama di awal pengembangan.\nSolusi: Ke depannya akan ditambahkan validasi pengecekan tanggal_booking di tabel booking agar tidak bisa double book di hari yang sama.",
+  "kesimpulanPengujian": "Sistem layak digunakan karena alur pemesanan utama (CRUD) sudah berjalan stabil tanpa error kritis.",
+  "kesimpulan": "Berdasarkan hasil perancangan dan implementasi, Sistem Informasi Booking Jasa Fotografi Berbasis Web ini berhasil dibangun. Sistem ini terbukti dapat mempermudah pelanggan dalam melihat paket dan melakukan pemesanan secara online, serta memudahkan admin studio dalam mengelola data pemesanan secara terpusat.",
+  "saran": "1. Menambahkan fitur validasi ketersediaan jadwal/tanggal agar tidak terjadi double-booking.\n2. Menambahkan fitur pembayaran online (Payment Gateway) agar konfirmasi DP lebih otomatis.\n3. Mengintegrasikan notifikasi via email atau WhatsApp ketika status booking diubah oleh admin.",
+  "lampiranSQL": "CREATE TABLE `admin` (\n  `id_admin` int(11) NOT NULL AUTO_INCREMENT,\n  `username` varchar(50) NOT NULL,\n  `password` varchar(255) NOT NULL,\n  `nama_lengkap` varchar(100) NOT NULL,\n  PRIMARY KEY (`id_admin`)\n);\n\nCREATE TABLE `paket_foto` (\n  `id_paket` int(11) NOT NULL AUTO_INCREMENT,\n  `nama_paket` varchar(100) NOT NULL,\n  `deskripsi` text NOT NULL,\n  `harga` decimal(10,2) NOT NULL,\n  PRIMARY KEY (`id_paket`)\n);\n\nCREATE TABLE `booking` (\n  `id_booking` int(11) NOT NULL AUTO_INCREMENT,\n  `nama_pelanggan` varchar(100) NOT NULL,\n  `no_hp` varchar(15) NOT NULL,\n  `id_paket` int(11) NOT NULL,\n  `tanggal_booking` date NOT NULL,\n  `lokasi` varchar(150) NOT NULL,\n  `status` varchar(30) NOT NULL DEFAULT 'Menunggu Konfirmasi',\n  PRIMARY KEY (`id_booking`),\n  KEY `id_paket` (`id_paket`),\n  CONSTRAINT `booking_ibfk_1` FOREIGN KEY (`id_paket`) REFERENCES `paket_foto` (`id_paket`) ON DELETE CASCADE ON UPDATE CASCADE\n);",
+  "githubRepo": "",
+  "videoLink": "",
+  "referensi": "1. Modul Praktikum Pemrograman SQL II, Politeknik Negeri Lampung.\n2. Dokumentasi resmi PHP (php.net).\n3. Dokumentasi resmi MySQL (dev.mysql.com/doc/).",
+  "pernyataanAI": "Saya menyatakan dokumen RND ini adalah hasil karya sendiri dan disesuaikan dengan kode sumber aplikasi yang saya buat secara nyata.",
+  "__schemas": [
+    {
+      "nama": "admin",
+      "kolom": [
+        {
+          "nama": "id_admin",
+          "tipe": "INT",
+          "isPK": true,
+          "isNotNull": true,
+          "refTable": "",
+          "refCol": ""
+        },
+        {
+          "nama": "username",
+          "tipe": "VARCHAR(50)",
+          "isPK": false,
+          "isNotNull": true,
+          "refTable": "",
+          "refCol": ""
+        },
+        {
+          "nama": "password",
+          "tipe": "VARCHAR(255)",
+          "isPK": false,
+          "isNotNull": true,
+          "refTable": "",
+          "refCol": ""
+        },
+        {
+          "nama": "nama_lengkap",
+          "tipe": "VARCHAR(100)",
+          "isPK": false,
+          "isNotNull": true,
+          "refTable": "",
+          "refCol": ""
+        }
+      ]
+    },
+    {
+      "nama": "paket_foto",
+      "kolom": [
+        {
+          "nama": "id_paket",
+          "tipe": "INT",
+          "isPK": true,
+          "isNotNull": true,
+          "refTable": "",
+          "refCol": ""
+        },
+        {
+          "nama": "nama_paket",
+          "tipe": "VARCHAR(100)",
+          "isPK": false,
+          "isNotNull": true,
+          "refTable": "",
+          "refCol": ""
+        },
+        {
+          "nama": "deskripsi",
+          "tipe": "TEXT",
+          "isPK": false,
+          "isNotNull": true,
+          "refTable": "",
+          "refCol": ""
+        },
+        {
+          "nama": "harga",
+          "tipe": "DECIMAL(10,2)",
+          "isPK": false,
+          "isNotNull": true,
+          "refTable": "",
+          "refCol": ""
+        }
+      ]
+    },
+    {
+      "nama": "booking",
+      "kolom": [
+        {
+          "nama": "id_booking",
+          "tipe": "INT",
+          "isPK": true,
+          "isNotNull": true,
+          "refTable": "",
+          "refCol": ""
+        },
+        {
+          "nama": "nama_pelanggan",
+          "tipe": "VARCHAR(100)",
+          "isPK": false,
+          "isNotNull": true,
+          "refTable": "",
+          "refCol": ""
+        },
+        {
+          "nama": "no_hp",
+          "tipe": "VARCHAR(15)",
+          "isPK": false,
+          "isNotNull": true,
+          "refTable": "",
+          "refCol": ""
+        },
+        {
+          "nama": "id_paket",
+          "tipe": "INT",
+          "isPK": false,
+          "isNotNull": true,
+          "refTable": "paket_foto",
+          "refCol": "id_paket"
+        },
+        {
+          "nama": "tanggal_booking",
+          "tipe": "DATE",
+          "isPK": false,
+          "isNotNull": true,
+          "refTable": "",
+          "refCol": ""
+        },
+        {
+          "nama": "lokasi",
+          "tipe": "VARCHAR(150)",
+          "isPK": false,
+          "isNotNull": true,
+          "refTable": "",
+          "refCol": ""
+        },
+        {
+          "nama": "status",
+          "tipe": "VARCHAR(30)",
+          "isPK": false,
+          "isNotNull": true,
+          "refTable": "",
+          "refCol": ""
+        }
+      ]
+    }
+  ],
+  "__mockup": [],
+  "__screenshot": [],
+  "__testCases": [
+    {
+      "id": 1,
+      "skenario": "Pelanggan melakukan booking baru",
+      "hasilDiharapkan": "Data booking masuk ke database dan tampil di tabel Data Booking dengan status Menunggu Konfirmasi",
+      "status": "Berhasil",
+      "buktiGambar": []
+    },
+    {
+      "id": 2,
+      "skenario": "Pelanggan mengubah jadwal booking",
+      "hasilDiharapkan": "Tanggal dan lokasi baru tersimpan ke database",
+      "status": "Berhasil",
+      "buktiGambar": []
+    },
+    {
+      "id": 3,
+      "skenario": "Admin menghapus data paket foto",
+      "hasilDiharapkan": "Data paket terhapus, dan semua data booking yang terkait dengan paket tersebut otomatis terhapus (ON DELETE CASCADE)",
+      "status": "Berhasil",
+      "buktiGambar": []
+    }
+  ],
+  "__nextTestCaseId": 4
+}
